@@ -1,7 +1,11 @@
-import React from "react";
+import { createBrowserRouter } from "react-router";
+import Root from "../Loyout/Root";
+import Home from "../Pages/Home";
 
-const Router = () => {
-  return <div></div>;
-};
-
-export default Router;
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Root,
+    children: [{ index: true, element: <Home></Home> }],
+  },
+]);
