@@ -1,6 +1,7 @@
 import React from "react";
-import { FaStar, FaUserFriends } from "react-icons/fa";
+import { FaBookmark, FaStar, FaUserFriends } from "react-icons/fa";
 import { BsFire } from "react-icons/bs";
+import { Link } from "react-router";
 
 const SkillsCard = ({ skill }) => {
   return (
@@ -29,6 +30,7 @@ const SkillsCard = ({ skill }) => {
         <p className="text-gray-500 text-sm flex  items-center gap-3 mb-2">
           <FaStar className="text-orange-400" /> {skill.rating} Rating
           <span className="text-gray-400">|</span>
+          <FaBookmark className="text-orange-400" />
           Beginner
           <span className="text-gray-400">|</span>
           <FaUserFriends className="text-orange-400" /> 5K+ Students
@@ -46,9 +48,12 @@ const SkillsCard = ({ skill }) => {
           <p className="text-sm text-gray-500">{skill.providerEmail}</p>
         </div>
 
-        <button className="btn btn-outline rounded-full  w-40">
+        <Link
+          to={`/single_details/${skill.skillId}`}
+          className="btn btn-outline rounded-full  w-40"
+        >
           View Details →
-        </button>
+        </Link>
       </div>
     </div>
   );
