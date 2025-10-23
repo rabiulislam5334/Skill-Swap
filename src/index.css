@@ -6,10 +6,3 @@
 .mySwiper img:hover {
   transform: scale(1.05);
 } */
-.floatingSwiper {
-  height: 100%;
-}
-.swiper-slide img {
-  width: 100%;
-  border-radius: 16px;
-}

@@ -1,54 +1,45 @@
 import React from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
+import "../Helping/custom.css"; // নিচের CSS অবশ্যই রাখো
 
-const LogoSlider = () => {
-  const logos = [
-    "https://img.freepik.com/free-vector/abstract-logo-flame-shape_1043-44.jpg?semt=ais_hybrid&w=740&q=80",
-    "https://static.vecteezy.com/system/resources/previews/047/282/699/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
-    "https://static.vecteezy.com/system/resources/previews/047/557/331/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
-    "https://static.vecteezy.com/system/resources/previews/047/282/646/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
-  ];
+const logos = [
+  "https://img.freepik.com/free-vector/abstract-logo-flame-shape_1043-44.jpg?w=740",
+  "https://static.vecteezy.com/system/resources/previews/047/282/699/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/557/331/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/282/646/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://img.freepik.com/free-vector/abstract-logo-flame-shape_1043-44.jpg?w=740",
+  "https://static.vecteezy.com/system/resources/previews/047/282/699/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/557/331/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/282/646/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://img.freepik.com/free-vector/abstract-logo-flame-shape_1043-44.jpg?w=740",
+  "https://static.vecteezy.com/system/resources/previews/047/282/699/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/557/331/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+  "https://static.vecteezy.com/system/resources/previews/047/282/646/non_2x/abstract-logo-design-for-any-corporate-brand-business-company-vector.jpg",
+];
 
+const Logo = () => {
   return (
-    <div className="w-11/12 mx-auto py-8">
-      <h1 className="text-2xl font-bold text-center mb-6">
+    <div className="w-11/12 mx-auto py-20 overflow-hidden bg-white">
+      <h1 className="text-2xl md:text-4xl font-bold text-center mb-8">
         Taken by <span className="text-orange-500">+05M</span> from the world’s
         leading companies
       </h1>
 
-      <Swiper
-        modules={[Autoplay, Pagination, Navigation]}
-        spaceBetween={30}
-        slidesPerView={3}
-        loop={true}
-        autoplay={{ delay: 2000, disableOnInteraction: false }}
-        pagination={{ clickable: true }}
-        navigation={true}
-        breakpoints={{
-          0: { slidesPerView: 1 },
-          640: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }}
-        className="pb-10"
-      >
-        {logos.map((logo, index) => (
-          <SwiperSlide key={index} className="flex justify-center items-center">
-            <div className="bg-white rounded-2xl shadow-md p-6 hover:shadow-xl transition-all duration-500">
+      {/* Continuous marquee animation */}
+      <div className="logo-marquee">
+        <div className="logo-track">
+          {[...logos, ...logos].map((src, i) => (
+            <div key={i} className="logo-item">
               <img
-                src={logo}
-                alt={`Logo ${index + 1}`}
-                className="w-32 h-32 object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                src={src}
+                alt={`logo-${i}`}
+                className="h-20 w-20 object-contain hover:scale-110 transition-transform duration-300"
               />
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
 
-export default LogoSlider;
+export default Logo;

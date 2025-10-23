@@ -1,0 +1,27 @@
+.logo-marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+/* লোগোর মাঝে গ্যাপ */
+.logo-item {
+  flex: 0 0 auto;
+  margin-right: 40px;
+}
+
+/* একদম smooth movement */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
