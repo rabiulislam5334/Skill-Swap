@@ -1,17 +1,24 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { FaBookmark, FaStar, FaUserFriends } from "react-icons/fa";
 import { BsFire } from "react-icons/bs";
 import { Link } from "react-router";
+import Aos from "aos";
 
 const SkillsCard = ({ skill }) => {
+  useEffect(() => {
+    Aos.init({ duration: 1000, once: true });
+  }, []);
   return (
-    <div className=" bg-base-100 shadow-md rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+    <div
+      className=" bg-base-100 shadow-md rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300"
+      data-aos="fade-up"
+    >
       {/* Image + Badges */}
       <div className="relative">
         <img
           src={skill.image}
           alt={skill.skillName}
-          className="w-full h-56 object-cover rounded-t-2xl"
+          className="w-full h-56 object-cover hover:scale-105 border-gray-200  transition ease-in-out rounded-t-2xl"
         />
 
         {/* Trending badge */}
@@ -50,7 +57,7 @@ const SkillsCard = ({ skill }) => {
 
         <Link
           to={`/single_details/${skill.skillId}`}
-          className="btn btn-outline rounded-full  w-40"
+          className="btn  bg-orange-500 hover:bg-orange-400 rounded-full text-white  w-40"
         >
           View Details →
         </Link>

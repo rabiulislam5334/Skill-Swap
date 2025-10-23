@@ -38,6 +38,7 @@ const CardCategory = () => {
   return (
     <div className="w-10/12 md:w-11/12 mx-auto my-10">
       {/* ===== Category Buttons ===== */}
+
       <div className="flex flex-wrap justify-center gap-3 mb-10">
         {categories.map((cat) => (
           <button

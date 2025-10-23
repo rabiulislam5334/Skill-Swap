@@ -1,6 +1,7 @@
 import React, { use } from "react";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { Link, NavLink } from "react-router";
+import toast from "react-hot-toast";
 
 const Navber = () => {
   const { user, logOut } = use(AuthContext);
@@ -8,7 +9,18 @@ const Navber = () => {
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        alert("Sign-out successful.");
+        toast.success("Sign-out successful!", {
+          style: {
+            border: "1px solid #f97316",
+            padding: "12px 16px",
+            color: "#333",
+            fontWeight: "500",
+          },
+          iconTheme: {
+            primary: "#f97316",
+            secondary: "#FFFAEE",
+          },
+        });
       })
       .catch((error) => console.log(error));
   };
@@ -20,8 +32,8 @@ const Navber = () => {
           to="/"
           className={({ isActive }) =>
             isActive
-              ? "text-green-500 border-b-2 border-green-500 font-semibold"
-              : "hover:text-green-500 hover:border-b-2 hover:border-green-500"
+              ? "text-orange-500 border-b-2 border-orange-500 font-semibold"
+              : "hover:text-orange-500 hover:border-b-2 hover:border-orange-500"
           }
         >
           Home
@@ -33,8 +45,8 @@ const Navber = () => {
           to="/my_profile"
           className={({ isActive }) =>
             isActive
-              ? "text-green-500 border-b-2 border-green-500 font-semibold"
-              : "hover:text-green-500 hover:border-b-2 hover:border-green-500"
+              ? "text-orange-500 border-b-2 border-orange-500 font-semibold"
+              : "hover:text-orange-500 hover:border-b-2 hover:border-orange-500"
           }
         >
           My Profile
@@ -88,7 +100,7 @@ const Navber = () => {
                   className="w-20 h-20"
                 />
               </Link>
-              <h1 className="text-xl font-bold">Daily App</h1>
+              <h1 className="text-xl font-bold">Skill Swap</h1>
             </div>
           </div>
 
@@ -119,11 +131,17 @@ const Navber = () => {
 
             {/* Login / Logout Button */}
             {user ? (
-              <button onClick={handleLogOut} className="btn btn-primary">
+              <button
+                onClick={handleLogOut}
+                className="btn hover:bg-orange-400 bg-orange-500 text-white font-bold text-lg rounded-xl  "
+              >
                 Logout
               </button>
             ) : (
-              <Link to="/auth/login" className="btn btn-primary">
+              <Link
+                to="/auth/login"
+                className="btn hover:bg-orange-400 bg-orange-500 text-white font-bold text-lg rounded-xl"
+              >
                 Login
               </Link>
             )}

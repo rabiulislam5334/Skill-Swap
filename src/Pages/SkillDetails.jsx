@@ -37,6 +37,9 @@ const SkillDetails = () => {
   return (
     <div className="w-10/12 md:w-11/12 mx-auto my-10">
       {/* ===== Category Buttons ===== */}
+      <h1 className="md:text-4xl my-20 font-bold text-center">
+        Explore popular <span className=" text-orange-500">Course</span>
+      </h1>
       <div className="flex flex-wrap justify-center gap-3 mb-10">
         {categories.map((cat) => (
           <button
@@ -68,7 +71,7 @@ const SkillDetails = () => {
       </div>
       <div className="flex justify-center min-h-[100px] items-center my-10">
         <Link
-          className="btn  btn-outline hover:bg-orange-500 hover:text-white"
+          className="btn  btn-outline bg-orange-500 hover:bg-orange-400 text-white"
           to={"/course_details"}
         >
           Show All Course →
