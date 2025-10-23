@@ -21,7 +21,6 @@ const SingleCourse = () => {
     return <p className="text-center my-10">Course not found!</p>;
 
   const {
-    category,
     description,
     image,
     price,

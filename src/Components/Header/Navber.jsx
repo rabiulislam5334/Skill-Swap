@@ -1,73 +1,136 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
-
-import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth } from "../Firebase/Firebase.config";
+import React, { use } from "react";
+import { AuthContext } from "../../Provider/AuthProvider";
+import { Link, NavLink } from "react-router";
 
 const Navber = () => {
-  const [user, setUser] = useState(null);
-  const navigate = useNavigate();
+  const { user, logOut } = use(AuthContext);
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => setUser(u));
-    return () => unsub();
-  }, []);
-
-  const handleLogout = () => {
-    signOut(auth).then(() => {
-      navigate("/");
-    });
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        alert("Sign-out successful.");
+      })
+      .catch((error) => console.log(error));
   };
 
-  return (
-    <header className="bg-white shadow-sm py-4">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        <div className="flex items-center space-x-6">
-          <img
-            src="https://cdn-icons-png.freepik.com/512/3776/3776465.png"
-            alt=""
-            className="w-20 h-20"
-          />
-          <Link to="/" className="text-xl font-semibold">
-            SkillSwap
-          </Link>
-          <nav className="hidden md:flex space-x-4 text-sm">
-            <Link to="/">Home</Link>
-            <Link to="/profile">My Profile</Link>
-          </nav>
-        </div>
+  const link = (
+    <>
+      <li>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive
+              ? "text-green-500 border-b-2 border-green-500 font-semibold"
+              : "hover:text-green-500 hover:border-b-2 hover:border-green-500"
+          }
+        >
+          Home
+        </NavLink>
+      </li>
 
-        <div className="flex items-center space-x-4">
-          {!user ? (
-            <>
-              <Link to="/login" className="px-3 py-1">
+      <li>
+        <NavLink
+          to="/my_profile"
+          className={({ isActive }) =>
+            isActive
+              ? "text-green-500 border-b-2 border-green-500 font-semibold"
+              : "hover:text-green-500 hover:border-b-2 hover:border-green-500"
+          }
+        >
+          My Profile
+        </NavLink>
+      </li>
+    </>
+  );
+
+  return (
+    <div className="bg-base-100 shadow-sm">
+      <div className="w-11/12 mx-auto">
+        <div className="navbar">
+          {/* Left side */}
+          <div className="navbar-start">
+            {/* Mobile dropdown */}
+            <div className="dropdown">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost lg:hidden"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h8m-8 6h16"
+                  />
+                </svg>
+              </div>
+              <ul
+                tabIndex={0}
+                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+              >
+                {link}
+              </ul>
+            </div>
+
+            {/* Logo */}
+            <div className="flex items-center gap-2">
+              <Link to="/">
+                <img
+                  src="https://cdn.worldvectorlogo.com/logos/gskill.svg"
+                  alt="Logo"
+                  className="w-10 h-10"
+                />
+              </Link>
+              <h1 className="text-xl font-bold">Daily App</h1>
+            </div>
+          </div>
+
+          {/* Center links */}
+          <div className="navbar-center hidden lg:flex">
+            <ul className="menu gap-4 text-lg menu-horizontal px-1">{link}</ul>
+          </div>
+
+          {/* Right side */}
+          <div className="navbar-end gap-5 items-center">
+            {/* User Avatar + Hover Name */}
+            <div className="relative group">
+              <img
+                className="w-12 h-12  object-cover rounded-full border-2 border-green-500 cursor-pointer"
+                src={
+                  user?.photoURL
+                    ? user.photoURL
+                    : "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                }
+                alt="User Avatar"
+              />
+              {user && (
+                <span className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 bg-orange-600 text-white text-sm px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+                  {user?.displayName || "Anonymous User"}
+                </span>
+              )}
+            </div>
+
+            {/* Login / Logout Button */}
+            {user ? (
+              <button onClick={handleLogOut} className="btn btn-primary">
+                Logout
+              </button>
+            ) : (
+              <Link to="/auth/login" className="btn btn-primary">
                 Login
               </Link>
-              <Link
-                to="/signup"
-                className="px-3 py-1 bg-blue-600 text-white rounded"
-              >
-                Signup
-              </Link>
-            </>
-          ) : (
-            <>
-              <div className="flex items-center space-x-2">
-                <img
-                  src={user.photoURL || "https://www.gravatar.com/avatar?d=mp"}
-                  alt="avatar"
-                  title={user.displayName || user.email}
-                  className="w-8 h-8 rounded-full"
-                />
-                <button onClick={handleLogout} className="px-3 py-1 text-sm">
-                  Logout
-                </button>
-              </div>
-            </>
-          )}
+            )}
+          </div>
         </div>
       </div>
-    </header>
+    </div>
   );
 };
 

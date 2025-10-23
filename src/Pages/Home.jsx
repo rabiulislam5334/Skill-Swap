@@ -1,12 +1,12 @@
 import React from "react";
+import HeroSection from "../Components/Hero/Hero";
 import SkillDetails from "./SkillDetails";
 
 const Home = () => {
   return (
     <div>
-      <section>
-        <SkillDetails></SkillDetails>
-      </section>
+      <HeroSection></HeroSection>
+      <SkillDetails></SkillDetails>
     </div>
   );
 };
