@@ -85,7 +85,7 @@ const Navber = () => {
                 <img
                   src="https://cdn.worldvectorlogo.com/logos/gskill.svg"
                   alt="Logo"
-                  className="w-10 h-10"
+                  className="w-20 h-20"
                 />
               </Link>
               <h1 className="text-xl font-bold">Daily App</h1>
