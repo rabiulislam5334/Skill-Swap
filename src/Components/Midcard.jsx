@@ -11,7 +11,7 @@ const Midcard = () => {
     <div className="bg-base-200">
       <div className="pt-8">
         <h1 className="text-4xl font-bold text-center">
-          skill for grow your <span className="text-orange-500">Career</span>
+          Skill for grow your <span className="text-orange-500">Career</span>
         </h1>
       </div>
       <div className="w-11/12 flex-wrap p-20 gap-8 flex justify-center items-center mx-auto ">

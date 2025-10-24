@@ -30,7 +30,10 @@ export default function HowItWorks() {
   return (
     <section className="py-20 mt-10 bg-gray-50">
       <div className="max-w-6xl mx-auto px-4 text-center">
-        <h2 className="text-4xl font-bold mb-4">How It Works</h2>
+        <h2 className="text-4xl font-bold mb-4">
+          <span className="text-orange-500">How </span>
+          It Works
+        </h2>
         <p className="text-gray-600 mb-12">
           Learning made simple! Follow these easy steps to start your journey.
         </p>

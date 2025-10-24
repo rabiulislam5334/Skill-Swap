@@ -13,10 +13,11 @@ const Provider = () => {
   }, []);
   return (
     <div className="w-11/12 space-y-4 mx-auto">
-      <h1 className=" text-4xl font-bold text-center">Top Provider</h1>
-      <h1 className=" text-orange-500 font-semibold text-center">
-        Feedback from OurStudent
+      <h1 className=" text-4xl font-bold text-center">
+        {" "}
+        <span className="text-orange-500">Top</span> Provider
       </h1>
+      <h1 className=" font-semibold text-center">Feedback from OurStudent</h1>
       <div
         className="flex flex-wrap mt-10 gap-4 justify-center  items-center"
         data-aos="fade-up"
