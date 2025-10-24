@@ -33,7 +33,7 @@ const MyProfile = () => {
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-base-200 px-4">
-      <div className="card bg-base-100 shadow-xl w-full max-w-md p-6">
+      <div className="card  bg-base-300 shadow-xl w-full max-w-md p-6">
         <h1 className="text-center text-2xl font-bold mb-4">My Profile</h1>
 
         {/*  Profile View Mode */}
@@ -53,10 +53,13 @@ const MyProfile = () => {
               />
             )}
 
-            <h2 className="text-xl font-semibold">
-              {user?.displayName || "No Name"}
+            <h2 className="text-xl items-center font-semibold">
+              Name: {user?.displayName || "No Name"}
             </h2>
-            <p className="text-gray-500">{user?.email}</p>
+            <p className="text-gray-500">
+              <span className="text-xl items-center font-semibold">Gmail:</span>{" "}
+              {user?.email}
+            </p>
 
             <button
               className="btn btn-neutral mt-3"

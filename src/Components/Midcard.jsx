@@ -9,6 +9,11 @@ const Midcard = () => {
   }, []);
   return (
     <div className="bg-base-200">
+      <div className="pt-8">
+        <h1 className="text-4xl font-bold text-center">
+          skill for grow your <span className="text-orange-500">Career</span>
+        </h1>
+      </div>
       <div className="w-11/12 flex-wrap p-20 gap-8 flex justify-center items-center mx-auto ">
         <div className="card bg-base-100 w-96 shadow-sm" data-aos="fade-up">
           <figure className="px-10 pt-10">
@@ -30,7 +35,7 @@ const Midcard = () => {
               <BiCommand size={60} color="#f97316" />
             </p>
           </figure>
-          <div className="card-body items-center border-b-8 border-orange-600 text-center rounded-b-2xl">
+          <div className="card-body items-center border-b-8  border-orange-600 text-center rounded-b-2xl">
             <h2 className="card-title text-2xl">Interactive Learning</h2>
             <p>
               Access knowledge curated by <br /> industry professionals..

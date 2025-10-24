@@ -4,20 +4,20 @@ import SkillsCard from "../Components/Cards/SkillsCard";
 import Loader from "../Components/Loader";
 import { Link } from "react-router";
 
-const SkillDetails = () => {
+const AllCourse = () => {
   const { app, loading, error } = useApp();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [filterLoading, setFilterLoading] = useState(false);
-
-  // 🔹 Main data loading
+  //   if (!SkillDetails) return <ErrorMeassage />;
+  //  Main data loading
   if (loading) return <Loader size={120} color="#f97316" />;
   if (error)
     return <p className="text-center text-red-500">Error: {error.message}</p>;
 
-  // 🔹 Get all unique categories
+  //  Get all unique categories
   const categories = ["All", ...new Set(app.map((item) => item.category))];
 
-  // 🔹 Handle category change
+  //  Handle category change
   const handleCategoryChange = (cat) => {
     setFilterLoading(true);
     setSelectedCategory(cat);
@@ -28,7 +28,7 @@ const SkillDetails = () => {
     }, 600);
   };
 
-  // 🔹 Filter cards
+  // Filter cards
   const filteredApp =
     selectedCategory === "All"
       ? app.slice(0, 6)
@@ -81,4 +81,4 @@ const SkillDetails = () => {
   );
 };
 
-export default SkillDetails;
+export default AllCourse;

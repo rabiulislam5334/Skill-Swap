@@ -69,16 +69,16 @@ const Login = () => {
 
             <label className="label">Password</label>
 
-            <div className=" relative">
+            <div className="  relative">
               <input
                 type={viewpassword ? "text" : "password"}
-                className="input"
+                className="input input-bordered w-full pr-12"
                 placeholder="Password"
                 name="password"
               />
               <button
                 onClick={showPassword}
-                className="btn btn-square absolute "
+                className=" absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
               >
                 {viewpassword ? (
                   <FaRegEye size={20} />

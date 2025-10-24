@@ -10,11 +10,13 @@ import PrivetRouter from "./PrivetRouter";
 // import Loader from "../Components/Loader";
 import ForgotPassword from "../Pages/ForgotPassword";
 import MyProfile from "../Pages/MyProfile";
+import ErrorPage from "../Pages/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <Root />,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <Home /> },
       { path: "/course_details", element: <Allcourse /> },
