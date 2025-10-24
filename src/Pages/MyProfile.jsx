@@ -1,7 +1,9 @@
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import Navber from "../Components/Header/Navber";
+import toast from "react-hot-toast";
+// import { toast } from "react-toastify";
 
 const MyProfile = () => {
   const { user, updateUser, setUser } = useContext(AuthContext);
@@ -97,7 +99,10 @@ const MyProfile = () => {
             </div>
 
             <div className="flex justify-between">
-              <button type="submit" className="btn btn-success">
+              <button
+                type="submit"
+                className="btn bg-orange-500 text-white hover:bg-orange-400"
+              >
                 Save Changes
               </button>
               <button

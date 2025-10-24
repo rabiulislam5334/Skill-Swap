@@ -1,55 +1,16 @@
-Project Name:
+# React + Vite
 
-SkillSwap
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+Currently, two official plugins are available:
 
-Purpose:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-SkillSwap is an online platform where people can share their skills and learn new ones from others.
-The goal is to create a community for learners, professionals, and enthusiasts to exchange knowledge, improve their abilities, and grow together through collaborative learning.
+## React Compiler
 
-Key Features:
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Skill Listing Page:
+## Expanding the ESLint configuration
 
-Displays various skills across multiple categories such as Design, Music, Health, and Marketing.
-
-Each skill card shows an image, description, rating, price, and provider details.
-
-Skill Details Page:
-
-Shows detailed information about a selected skill.
-
-Includes a “Book Session” form for users to register for classes or training.
-
-User My Profile:
-
-Displays user information including name, email, and profile picture.
-
-Option to update profile details using Firebase’s updateProfile() method.
-
-Authentication System (Firebase):
-
-Secure login, signup, Google authentication, and password reset features.
-
-Redirects users to their intended route after login.
-
-
-Responsive & Minimal UI:
-
-Clean, modern design built with TailwindCSS and DaisyUI for a smooth user experience.
-
-Fake JSON Data Integration:
-
-Skills are loaded from a skills.json file for demonstration purposes.
-
-Toast Notifications:
-
-Provides user feedback for successful or failed actions (e.g., login, logout, booking).
-
-npm packages:
- AOS Package
-react-hot-toast
-swiper
-
-Project URL:https://skill-swap-rk.netlify.app/
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

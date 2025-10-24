@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import { useApp } from "../Hooks/Hook";
 import { useParams } from "react-router";
 import { FaStar, FaUserFriends } from "react-icons/fa";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import ErrorMeassage from "./ErrorMeassage";
 import SingleHeader from "../Components/AllCourse/AllCourse";
+import toast from "react-hot-toast";
 
 const SingleCourse = () => {
   const { id } = useParams();
@@ -67,7 +68,7 @@ const SingleCourse = () => {
   return (
     <div>
       <SingleHeader></SingleHeader>
-      <div className="hero my-10 w-11/12 mx-auto bg-base-100 min-h-screen">
+      <div className="hero my-20 w-11/12 mx-auto bg-base-100 min-h-screen">
         <div>
           <div className="space-y-4 mb-5">
             <h1 className="md:text-6xl text-2xl font-bold">{skillName}</h1>
@@ -87,8 +88,8 @@ const SingleCourse = () => {
               className="md:w-200 h- object-cover rounded-lg shadow-2xl"
             />
 
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
+            <div className="space-y-3 w-full">
+              <div className="flex items-center  flex-1 space-x-3">
                 <img
                   src={providerimg}
                   alt=""
@@ -100,7 +101,9 @@ const SingleCourse = () => {
                 </div>
               </div>
 
-              <h1 className="text-5xl font-bold">Price ${price}</h1>
+              <h1 className=" text-2xl md:text-5xl font-bold">
+                Price ${price}
+              </h1>
 
               {/* form */}
               <form onSubmit={handleSubmit}>
@@ -111,7 +114,7 @@ const SingleCourse = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="input"
+                    className="input w-full"
                     placeholder="Your Name"
                     required
                   />
@@ -122,7 +125,7 @@ const SingleCourse = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="input"
+                    className="input w-full"
                     placeholder="Your Email"
                     required
                   />

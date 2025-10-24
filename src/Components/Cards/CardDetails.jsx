@@ -41,7 +41,14 @@ const SkillsCard = ({ skill }) => {
         <p className="text-gray-500 text-sm mb-4">{skill.description}</p>
 
         <div className="flex  space-x-3 items-center mb-3">
-          <img src={skill.providerimg} alt="" className="w-10 h-10" />
+          <div className="">
+            <img
+              src={skill.providerimg}
+              alt=""
+              className="w-10 h-10 object-cover "
+            />
+          </div>
+
           <p className="font-semibold text-gray-800">{skill.providerName}</p>
           <p className="text-sm text-gray-500">{skill.providerEmail}</p>
         </div>
