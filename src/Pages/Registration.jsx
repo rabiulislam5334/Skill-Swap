@@ -1,6 +1,9 @@
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import toast from "react-hot-toast";
 
 const Registration = () => {
   const { createUser, setUser, updateUser, googleLogin } =
@@ -9,6 +12,7 @@ const Registration = () => {
   const [nameError, setNameError] = useState("");
   const [passError, setPassError] = useState("");
   const navigate = useNavigate();
+  const [viewpassword, setPassword] = useState(false);
 
   const handleReg = (e) => {
     e.preventDefault();
@@ -47,6 +51,7 @@ const Registration = () => {
         })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
+            toast.success("Your Registration successful!");
             navigate("/");
           })
           .catch((err) => {
@@ -64,14 +69,19 @@ const Registration = () => {
   const handleGoogleLogin = () => {
     googleLogin()
       .then(() => {
+        toast.success("Your Registration successful!");
         navigate("/");
       })
       .catch((err) => setError(err.message));
   };
+  const showPassword = (e) => {
+    e.preventDefault();
+    setPassword(!viewpassword);
+  };
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <div className="card bg-base-100 w-full max-w-sm py-6 shadow-2xl">
+    <div className="flex justify-center items-center ">
+      <div className="card bg-base-100 w-full  py-6 ">
         <h1 className="text-center font-semibold text-xl mb-4">
           Register Your Account
         </h1>
@@ -111,13 +121,24 @@ const Registration = () => {
 
               {/* Password */}
               <label className="label">Password</label>
-              <input
-                type="password"
-                name="password"
-                className="input"
-                placeholder="Password"
-                required
-              />
+              <div className=" relative">
+                <input
+                  type={viewpassword ? "text" : "password"}
+                  className="input"
+                  placeholder="Password"
+                  name="password"
+                />
+                <button
+                  onClick={showPassword}
+                  className="btn btn-square absolute "
+                >
+                  {viewpassword ? (
+                    <FaRegEye size={20} />
+                  ) : (
+                    <FaRegEyeSlash size={20} />
+                  )}
+                </button>
+              </div>
               {passError && <p className="text-red-500 text-sm">{passError}</p>}
 
               {/* Terms */}
@@ -133,14 +154,18 @@ const Registration = () => {
               <button type="submit" className="btn btn-neutral mt-4 w-full">
                 Register
               </button>
-
+              <div>
+                <h1 className="text-xl font-bold text-center text-orange-500">
+                  Or
+                </h1>
+              </div>
               {/* Google Login */}
               <button
                 type="button"
                 onClick={handleGoogleLogin}
-                className="btn btn-outline mt-2 w-full"
+                className="btn bg-orange-200 text-black hover:bg-orange-400 mt-2 w-full"
               >
-                Continue with Google
+                <FcGoogle size={20} /> Continue with Google
               </button>
 
               {/* Login Link */}

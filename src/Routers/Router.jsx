@@ -41,16 +41,15 @@ export const router = createBrowserRouter([
         path: "/auth/forgot-password",
         element: <ForgotPassword></ForgotPassword>,
       },
-    ],
-  },
-
-  // Auth layout
-  {
-    path: "/auth",
-    element: <AuthLayout />,
-    children: [
-      { path: "login", element: <Loging /> },
-      { path: "registration", element: <Registration /> },
+      // Auth layout
+      {
+        path: "/auth",
+        element: <AuthLayout />,
+        children: [
+          { path: "login", element: <Loging /> },
+          { path: "registration", element: <Registration /> },
+        ],
+      },
     ],
   },
 ]);

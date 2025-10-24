@@ -2,7 +2,8 @@ import React, { useContext, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 // import { AuthContext } from "../Provider/AuthProvider";
-
+import Swal from "sweetalert2";
+// import withReactContent from "sweetalert2-react-content";
 const ForgotPassword = () => {
   const { resetPassword } = useContext(AuthContext);
   const [email, setEmail] = useState("");
@@ -19,8 +20,19 @@ const ForgotPassword = () => {
     e.preventDefault();
     resetPassword(email)
       .then(() => {
-        alert("Check your Gmail for reset link!");
-        window.location.href = "https://mail.google.com/";
+        Swal.fire({
+          title: "Check your Gmail!",
+          text: "A password reset link has been sent to your email.",
+          icon: "success",
+          showCancelButton: true,
+          confirmButtonText: "Open Gmail",
+          cancelButtonText: "Later",
+          confirmButtonColor: "#3085d6",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = "https://mail.google.com/";
+          }
+        });
       })
       .catch((err) => alert(err.message));
   };
